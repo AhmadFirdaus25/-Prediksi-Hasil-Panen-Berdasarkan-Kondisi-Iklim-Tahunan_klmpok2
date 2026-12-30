@@ -27,8 +27,9 @@ Proyek ini membangun model regresi (*supervised learning*) untuk memprediksi pro
 ## Struktur Repositori
 ```text
 -Prediksi-Hasil-Panen-Berdasarkan-Kondisi-Iklim-Tahunan_klmpok2/
-├── README.md                                 # Deskripsi, cara menjalankan, peta diagram↔notebook, uji keterbacaan
-├── requirements.txt                          # Versi pustaka Python untuk reproduksibilitas & demo Streamlit
+├── .gitignore                                # Pengecualian berkas sementara & cache lokal
+├── README.md                                 # Deskripsi proyek, cara menjalankan, lokasi video demo, peta notebook & uji keterbacaan
+├── requirements.txt                          # Versi pustaka Python untuk reproduksibilitas & aplikasi demo Streamlit
 ├── data/
 │   ├── README.md                             # Sumber dataset, lisensi, dan cara unduh
 │   ├── download_data.py                      # Skrip otomatis unduh yield_df.csv dari Kaggle
@@ -36,27 +37,38 @@ Proyek ini membangun model regresi (*supervised learning*) untuk memprediksi pro
 ├── notebooks/
 │   └── proyek_ml.ipynb                       # Notebook utama (lolos Restart & Run All dalam ~23 detik di CPU)
 ├── models/
-│   ├── README.md                             # Penjelasan artefak model
+│   ├── README.md                             # Penjelasan artefak model tersimpan
 │   ├── model_final.joblib                    # Pipeline model final tersimpan (0,03 MB)
 │   └── model_metadata.json                   # Versi Python & pustaka saat model disimpan
 ├── app/
-│   ├── README.md                             # Panduan menjalankan demo & rekam video cadangan
-│   ├── app.py                                # Aplikasi demo Streamlit (3 skenario wajib: tipikal, tepi, invalid)
+│   ├── README.md                             # Panduan menjalankan aplikasi demo Streamlit
+│   ├── app.py                                # Aplikasi demo Streamlit (3 skenario wajib: tipikal, tepi, tidak valid)
 │   ├── predictor.py                          # Modul inferensi & validasi input
-│   └── test_demo_scenarios.py                # Pengujian otomatis 3 skenario demo
+│   └── test_demo_scenarios.py                # Skrip pengujian otomatis 3 skenario demo
 ├── results/
 │   └── experiments.csv                       # Tabel eksperimen E01–E04
 └── docs/
-    ├── Laporan_Proyek_ML_Kelompok2.docx      # Laporan gabungan Minggu 1 & Minggu 2
-    ├── poster_a3_klmpok2.pdf                 # Poster A3 Portrait siap cetak (297×420 mm, 300 dpi)
-    ├── poster_a3_klmpok2.png                 # Poster A3 Portrait PNG resolusi tinggi
+    ├── Laporan_Proyek_ML_Kelompok2.pdf       # Laporan proyek Minggu 1 & Minggu 2 (PDF)
+    ├── poster_a3_klmpok2.png                 # Poster A3 Portrait (300 dpi, Plot Residu & QR klmpok2)
     ├── diagram_alur_solusi.png               # Diagram alur solusi 7 tahap untuk pembaca awam
-    ├── slide_presentasi.pdf                  # Slide presentasi Minggu 3 (12 slide, 10 menit + 5 menit Q&A)
-    ├── slide_presentasi.pptx                 # Slide presentasi PowerPoint editable
+    ├── slide_presentasi.pdf                  # Slide presentasi Minggu 3 (12 slide, PDF)
+    ├── slide_presentasi.pptx                 # Slide presentasi Minggu 3 (PowerPoint editable)
     ├── pernyataan_kontribusi.pdf             # Lampiran pernyataan kontribusi & integritas akademik
-    ├── pernyataan_kontribusi.docx            # Versi editable pernyataan kontribusi
-    └── bank_qa_minggu3.md                    # Bank 10 pertanyaan & jawaban berbasis bukti untuk 5 anggota
+    ├── bank_qa_minggu3.md                    # Bank 10 pertanyaan & jawaban berbasis bukti untuk sesi tanya jawab
+    └── video demo dengan narasi.mp4          # Video demo aplikasi cadangan (dengan narasi, 3 skenario uji)
 ```
+
+---
+
+## Video Demo Aplikasi (Cadangan) `[e1]`
+Rekaman video demo aplikasi Streamlit (lengkap dengan narasi) tersedia di folder `docs/`:
+
+- **Lokasi berkas:** [`docs/video demo dengan narasi.mp4`](docs/video%20demo%20dengan%20narasi.mp4)
+- **Isi video:**
+  1. Memperlihatkan aplikasi memuat langsung model tersimpan (`models/model_final.joblib`, `0,03 MB`) beserta versi pustaka tanpa melatih ulang.
+  2. **Skenario 1 (Kasus Tipikal):** Indonesia, `Rice, paddy` (2012) → prediksi `3,26 ton/ha` dengan rentang konservatif `1,74 – 4,78 ton/ha`.
+  3. **Skenario 2 (Kasus Tepi / *Edge Case*):** Belgium, `Potatoes` (2025 ekstrem) → prediksi `23,03 ton/ha` disertai 4 peringatan *edge case* & potensi *data drift*.
+  4. **Skenario 3 (Input Tidak Valid):** Tahun `1800`, curah hujan `-450 mm`, pestisida `-120 ton`, suhu `95 °C` → ditolak otomatis dengan 4 pesan galat jelas per kolom.
 
 ---
 
@@ -69,10 +81,10 @@ Proyek ini membangun model regresi (*supervised learning*) untuk memprediksi pro
    ```powershell
    python data/download_data.py
    ```
-3. Jalankan ulang `notebooks/proyek_ml.ipynb` (**Restart & Run All**) untuk memverifikasi seluruh eksperimen dan menghasilkan `models/model_final.joblib`, `models/model_metadata.json`, serta `results/experiments.csv`.
+3. Jalankan ulang `notebooks/proyek_ml.ipynb` (**Restart & Run All**) untuk memverifikasi seluruh eksperimen dan mengekspor ulang `models/model_final.joblib`, `models/model_metadata.json`, serta `results/experiments.csv`.
 4. Jalankan **aplikasi demo Streamlit** (memuat model tersimpan tanpa melatih ulang):
    ```powershell
-   streamlit run app/app.py
+   python -m streamlit run app/app.py
    ```
 5. Jalankan pengujian otomatis 3 skenario demo:
    ```powershell

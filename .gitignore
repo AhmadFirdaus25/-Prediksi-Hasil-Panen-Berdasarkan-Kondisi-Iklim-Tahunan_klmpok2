@@ -18,7 +18,8 @@ Thumbs.db
 .agents/
 .claude/
 
-# Temporary / Archive
+# Temporary / Archive / Office Lock Files
 *.zip
 *.tmp
 ~$*.docx
+~$*.pptx
