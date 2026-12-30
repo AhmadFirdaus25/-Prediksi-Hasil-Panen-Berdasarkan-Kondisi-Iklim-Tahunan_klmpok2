@@ -10,11 +10,13 @@ env/
 # Jupyter
 .ipynb_checkpoints/
 
-# OS / Editor
+# OS / Editor / Agent
 .DS_Store
 Thumbs.db
 .vscode/
 .idea/
+.agents/
+.claude/
 
 # Temporary / Archive
 *.zip

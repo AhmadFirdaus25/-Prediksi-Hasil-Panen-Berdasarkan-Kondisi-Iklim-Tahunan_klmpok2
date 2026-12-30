@@ -1,0 +1,15 @@
+{
+  "kelompok": "Kelompok 2",
+  "repository": "klompok2",
+  "python_version": "3.14.6",
+  "random_state": 42,
+  "model_file": "models/model_final.joblib",
+  "model_size_mb": 0.03,
+  "libraries": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.10.0",
+    "joblib": "1.6.0"
+  }
+}

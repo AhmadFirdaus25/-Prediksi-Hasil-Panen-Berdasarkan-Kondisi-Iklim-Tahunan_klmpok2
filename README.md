@@ -1,4 +1,4 @@
-# Prediksi Hasil Panen Berdasarkan Kondisi Iklim Tahunan — Kelompok 2 (`klompok2`)
+# Prediksi Hasil Panen Berdasarkan Kondisi Iklim Tahunan — Kelompok 2 (`klmpok2`)
 
 Repositori proyek **Pemelajaran Mesin (Semester Ganjil 2026/2027)** — Dosen Pengampu: Mustikasari.
 
@@ -19,49 +19,65 @@ Proyek ini membangun model regresi (*supervised learning*) untuk memprediksi pro
 - **Model Final:** `DecisionTreeRegressor` Tuned (`max_depth=8`, `min_samples_leaf=5`, `min_samples_split=40`) dalam `ColumnTransformer + Pipeline` bebas kebocoran data (`RANDOM_STATE=42`).
 - **Hasil Data Uji (2009–2013):**
   - **MAE:** `22.938,3 hg/ha` (`2,29 ton/ha`, 95% CI: `2,22–2,37 ton/ha`) — turun **64,74%** dibanding baseline `DummyRegressor` (`6,50 ton/ha`).
-  - **RMSE:** `36.522,4 hg/ha` (`3,65 ton/ha`) | **R²:** `0,8516`.
+  - **RMSE:** `36.522,4 hg/ha` (`3,65 ton/ha`) | **R²:** `0,8516` | **Waktu inferensi:** `12,00 ms` (5.750 baris).
   - **Indonesia (`n = 174`):** MAE `2,953 ton/ha`, R² `0,689`.
 
 ---
 
 ## Struktur Repositori
 ```text
--Prediksi-Hasil-Panen-Berdasarkan-Kondisi-Iklim-Tahunan_klompok2/
+-Prediksi-Hasil-Panen-Berdasarkan-Kondisi-Iklim-Tahunan_klmpok2/
 ├── README.md                                 # Deskripsi, cara menjalankan, peta diagram↔notebook, uji keterbacaan
-├── requirements.txt                          # Versi pustaka Python untuk reproduksibilitas
+├── requirements.txt                          # Versi pustaka Python untuk reproduksibilitas & demo Streamlit
 ├── data/
 │   ├── README.md                             # Sumber dataset, lisensi, dan cara unduh
-│   └── download_data.py                      # Skrip otomatis unduh yield_df.csv dari Kaggle
+│   ├── download_data.py                      # Skrip otomatis unduh yield_df.csv dari Kaggle
+│   └── yield_df.csv                          # Dataset publik Kaggle (FAO–World Bank)
 ├── notebooks/
-│   └── proyek_ml.ipynb                       # Notebook utama (lolos Restart & Run All < 1 menit di CPU)
+│   └── proyek_ml.ipynb                       # Notebook utama (lolos Restart & Run All dalam ~23 detik di CPU)
 ├── models/
-│   └── README.md                             # Lokasi artefak model_final.joblib & model_metadata.json
+│   ├── README.md                             # Penjelasan artefak model
+│   ├── model_final.joblib                    # Pipeline model final tersimpan (0,03 MB)
+│   └── model_metadata.json                   # Versi Python & pustaka saat model disimpan
 ├── app/
-│   └── README.md                             # Lokasi aplikasi demo inferensi (Minggu 3)
+│   ├── README.md                             # Panduan menjalankan demo & rekam video cadangan
+│   ├── app.py                                # Aplikasi demo Streamlit (3 skenario wajib: tipikal, tepi, invalid)
+│   ├── predictor.py                          # Modul inferensi & validasi input
+│   └── test_demo_scenarios.py                # Pengujian otomatis 3 skenario demo
 ├── results/
 │   └── experiments.csv                       # Tabel eksperimen E01–E04
 └── docs/
     ├── Laporan_Proyek_ML_Kelompok2.docx      # Laporan gabungan Minggu 1 & Minggu 2
-    ├── poster_a3_klompok2.png                # Visual Poster A3 portrait (dengan Plot Residu & QR klompok2)
-    └── diagram_alur_solusi.png               # Diagram alur solusi 7 tahap untuk pembaca awam
+    ├── poster_a3_klmpok2.pdf                 # Poster A3 Portrait siap cetak (297×420 mm, 300 dpi)
+    ├── poster_a3_klmpok2.png                 # Poster A3 Portrait PNG resolusi tinggi
+    ├── diagram_alur_solusi.png               # Diagram alur solusi 7 tahap untuk pembaca awam
+    ├── slide_presentasi.pdf                  # Slide presentasi Minggu 3 (12 slide, 10 menit + 5 menit Q&A)
+    ├── slide_presentasi.pptx                 # Slide presentasi PowerPoint editable
+    ├── pernyataan_kontribusi.pdf             # Lampiran pernyataan kontribusi & integritas akademik
+    ├── pernyataan_kontribusi.docx            # Versi editable pernyataan kontribusi
+    └── bank_qa_minggu3.md                    # Bank 10 pertanyaan & jawaban berbasis bukti untuk 5 anggota
 ```
 
 ---
 
-## Cara Menjalankan Notebook
-1. Pastikan Python ≥ 3.10 terpasang, lalu pasang dependensi:
-   ```bash
+## Cara Menjalankan Proyek & Aplikasi Demo
+1. Pasang dependensi (Python ≥ 3.10):
+   ```powershell
    pip install -r requirements.txt
    ```
-2. Unduh dataset `yield_df.csv` ke folder `data/` menggunakan skrip berikut (atau unduh manual dari Kaggle sesuai petunjuk di `data/README.md`):
-   ```bash
+2. *(Opsional jika `data/yield_df.csv` belum ada)* Unduh dataset otomatis:
+   ```powershell
    python data/download_data.py
    ```
-3. Buka dan jalankan `notebooks/proyek_ml.ipynb` dengan **Restart & Run All**. Notebook akan mengekspor otomatis:
-   - `results/experiments.csv`
-   - `models/model_final.joblib` (0,02 MB)
-   - `models/model_metadata.json`
-   - `requirements.txt`
+3. Jalankan ulang `notebooks/proyek_ml.ipynb` (**Restart & Run All**) untuk memverifikasi seluruh eksperimen dan menghasilkan `models/model_final.joblib`, `models/model_metadata.json`, serta `results/experiments.csv`.
+4. Jalankan **aplikasi demo Streamlit** (memuat model tersimpan tanpa melatih ulang):
+   ```powershell
+   streamlit run app/app.py
+   ```
+5. Jalankan pengujian otomatis 3 skenario demo:
+   ```powershell
+   python app/test_demo_scenarios.py
+   ```
 
 ---
 
@@ -77,7 +93,7 @@ Setiap kotak pada diagram alur solusi 7 tahap (`docs/diagram_alur_solusi.png`) t
 | 4. Rapikan Format Data (Pra-pemrosesan) | Sel 9–10: Pipeline & ColumnTransformer `[b1]` | `preprocessor`, `build_pipeline()` | Median+StandardScaler (Num), Modus+OHE (Cat) |
 | 5. Latih, Bandingkan & Setel Model | Sel 11–14: CV 5-Fold, Uji Signifikansi & Tuning `[b2, b3]` | `TimeSeriesSplit(5)`, `cross_validate()`, `RandomizedSearchCV` | MAE CV: Dummy 5,58 \| Ridge 2,76 \| DT 2,20 \| DT Tuned 1,84 t/ha |
 | 6. Uji Akurasi pada Data Masa Depan | Sel 15–18: Evaluasi Uji, Bootstrap & Galat `[b4, d2]` | `eval_metrics()`, bootstrap 1.000x, `permutation_importance()` | MAE uji 2,29 t/ha (-64,74%), R² 0,852; Indonesia 2,95 t/ha (R² 0,689) |
-| 7. Gunakan Model untuk Prediksi Baru | Sel 19–20: Ekspor Artefak Reproduksibilitas `[b5]` | `joblib.dump(final_model)`, `experiments.csv`, `requirements.txt` | `models/model_final.joblib` (0,02 MB), rentang ±2,29 t/ha |
+| 7. Gunakan Model untuk Prediksi Baru | Sel 19–20: Ekspor Artefak Reproduksibilitas `[b5]` | `joblib.dump(final_model)`, `experiments.csv`, `requirements.txt` | `models/model_final.joblib` (0,03 MB), rentang ±2,29 t/ha |
 
 ---
 
