@@ -1,0 +1,5 @@
+ID,Model,Pra-pemrosesan,Hiperparameter,Metrik CV (rerata ± sd),Metrik uji,Waktu latih (s),Catatan
+E01,DummyRegressor (Baseline),"Median+Scaler (Num), Mode+OHE (Cat)",strategy=median,MAE: 55754.7 ± 3677.6 | RMSE: 91668.8 | R2: -0.230,MAE: 65048.6 | RMSE: 107448.2 | R2: -0.2847,2.75,Acuan minimum
+E02,Ridge Regression,"Median+Scaler (Num), Mode+OHE (Cat)",alpha=1.0,MAE: 27648.8 ± 2236.2 | RMSE: 41331.3 | R2: 0.750,-,0.27,Kandidat CV
+E03,DecisionTreeRegressor,"Median+Scaler (Num), Mode+OHE (Cat)","max_depth=6, min_samples_leaf=10",MAE: 22034.1 ± 1741.1 | RMSE: 35409.7 | R2: 0.816,-,0.34,Kandidat CV
+E04,DecisionTreeRegressor Tuned (Final),"Median+Scaler (Num), Mode+OHE (Cat)","max_depth=8, min_samples_leaf=5, min_samples_split=40",MAE: 18372.6 (RandomizedSearchCV),MAE: 22938.3 [22225.0–23674.3] | RMSE: 36522.4 | R2: 0.8516,3.44,Model final terpilih
